@@ -12,7 +12,6 @@ Projeto desenvolvido com **Astro**, utilizando arquitetura modular e CSS organiz
 Estrutura preparada para **múltiplos idiomas**:
 - 🇧🇷 PT-BR
 - 🇺🇸 EN
-- 🇪🇸 ES
 
 ---
 

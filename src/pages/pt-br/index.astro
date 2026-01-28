@@ -1,0 +1,421 @@
+---
+import BaseLayout from "../../layouts/Layout.astro";
+import Header from "../../components/header.astro";
+import Footer from "../../components/footer.astro";
+
+const BRAND = {
+	name: "Maximundi",
+	slogan: "Excelência em transporte de cargas",
+	colors: {
+		white: "#FFFFFF",
+		orange: "#EE731B",
+		brown: "#B73D19",
+		blue: "#2E58A5",
+		navy: "#1E284A",
+	},
+};
+
+const services = [
+	{
+		title: "Marítimo",
+		desc: "Coordenação ponta a ponta para importação e exportação com foco em previsibilidade e custo-benefício.",
+		tag: "Portos & rotas globais",
+	},
+	{
+		title: "Aéreo",
+		desc: "Agilidade quando o prazo manda. Integração de coleta, entrega e processos para reduzir fricção.",
+		tag: "Time-critical",
+	},
+	{
+		title: "Rodoviário",
+		desc: "Cobertura e planejamento para garantir segurança e eficiência no fluxo nacional.",
+		tag: "Capilaridade",
+	},
+	{
+		title: "Desembaraço & Documentação",
+		desc: "Gestão documental e suporte operacional para evitar atrasos e retrabalho.",
+		tag: "Conformidade",
+	},
+	{
+		title: "Gestão & Integração Logística",
+		desc: "Orquestração multimodal com visibilidade, controle e comunicação clara com o cliente.",
+		tag: "Integração",
+	},
+	{
+		title: "Cargas especiais",
+		desc: "Operação dedicada para cargas químicas, sensíveis e outras necessidades específicas.",
+		tag: "Especialistas",
+	},
+];
+---
+
+<BaseLayout>
+	<Fragment slot="head">
+		<title>{BRAND.name} • {BRAND.slogan}</title>
+		<meta
+			name="description"
+			content="Soluções logísticas multimodais com foco em qualidade, compromisso e segurança. Importação, exportação e integração logística."
+		/>
+	</Fragment>
+
+	<!-- PRELOADER -->
+	<div id="preloader" aria-hidden="true">
+		<video
+			class="preloader-bg"
+			src="/videos/preloader.mp4"
+			autoplay
+			muted
+			loop
+			playsinline
+			preload="auto"
+			aria-hidden="true"></video>
+
+		<div class="preloader-card" role="status" aria-live="polite">
+			<div class="mark" aria-hidden="true">
+				<span class="ring"></span>
+
+				<!-- ✅ IMPORTANTE:
+				     Coloque a logo em: /public/images/logo1.png
+				     e referencie assim: /images/logo1.png -->
+				<img
+					src="/images/logo1.png"
+					alt="Logo da marca"
+					class="preloader-logo"
+				/>
+
+				<span class="trail"></span>
+			</div>
+
+			<div class="preloader-text">
+				<div class="brand">{BRAND.name}</div>
+				<div class="hint">Preparando sua rota…</div>
+			</div>
+
+			<div class="bar" aria-hidden="true">
+				<div class="bar-fill" id="barFill"></div>
+			</div>
+			<div class="pct" id="pct">0%</div>
+		</div>
+	</div>
+
+	<!-- HEADER -->
+	<Header BRAND={BRAND} />
+
+	<main id="top">
+		<!-- HERO -->
+		<section class="hero">
+			<div class="container hero-grid">
+				<div class="hero-copy">
+					<p class="eyebrow">Soluções logísticas sem fronteiras</p>
+					<h1>
+						{BRAND.slogan}
+						<span class="accent">com segurança e compromisso.</span>
+					</h1>
+					<p class="lead">
+						Infraestrutura para todas as modalidades do processo logístico:
+						operações multimodais, importação, exportação e emissão de
+						documentos — com foco em qualidade e custo-benefício.
+					</p>
+
+					<div class="hero-actions">
+						<a class="btn primary" href="#contato">Solicitar cotação</a>
+						<a class="btn ghost" href="#servicos">Ver serviços</a>
+					</div>
+
+					<div class="hero-badges" aria-label="Pilares">
+						<span>Qualidade</span>
+						<span>Agilidade</span>
+						<span>Confiança</span>
+						<span>Responsabilidade</span>
+					</div>
+				</div>
+
+				<div class="hero-card" role="presentation">
+					<div class="hero-card-top">
+						<div class="chip">Cobertura</div>
+						<div class="chip alt">Multimodal</div>
+					</div>
+
+					<div class="hero-metric">
+						<div class="k">Alcance</div>
+						<div class="v">Rotas estratégicas no Brasil + rede global</div>
+					</div>
+
+					<div class="hero-metric">
+						<div class="k">Operação</div>
+						<div class="v">
+							Importação • Exportação • Integração • Documentação
+						</div>
+					</div>
+
+					<div class="hero-metric">
+						<div class="k">Padrão</div>
+						<div class="v">
+							Processo orientado a segurança e previsibilidade
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- SERVIÇOS -->
+		<section id="servicos" class="section">
+			<div class="container">
+				<div class="section-head">
+					<h2>Serviços</h2>
+					<p>
+						Escolha o modal e a estratégia. A Maximundi cuida da execução com
+						clareza e rastreabilidade.
+					</p>
+				</div>
+
+				<div class="grid">
+					{
+						services.map((s) => (
+							<article class="card">
+								<div class="tag">{s.tag}</div>
+								<h3>{s.title}</h3>
+								<p>{s.desc}</p>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- SOBRE -->
+		<section id="sobre" class="section alt">
+			<div class="container split">
+				<div>
+					<h2>Quem somos</h2>
+					<p>
+						A Maximundi nasceu para atender clientes que buscam soluções
+						logísticas diferenciadas, com empatia e personalização. Sede em
+						Santos e filial em Itajaí, com representantes em diversos países.
+					</p>
+					<ul class="bullets">
+						<li>Atuação em rotas comerciais relevantes no Brasil</li>
+						<li>Integração de processos e visão ponta a ponta</li>
+						<li>Compromisso com melhoria contínua e segurança</li>
+					</ul>
+				</div>
+
+				<div class="panel">
+					<div class="panel-title">Base operacional</div>
+					<div class="panel-item">
+						<span class="dot"></span>
+						<div>
+							<div class="panel-k">Santos — SP</div>
+							<div class="panel-v">
+								Hub estratégico para importação/exportação
+							</div>
+						</div>
+					</div>
+					<div class="panel-item">
+						<span class="dot alt"></span>
+						<div>
+							<div class="panel-k">Itajaí — SC</div>
+							<div class="panel-v">Apoio e expansão em rotas do sul</div>
+						</div>
+					</div>
+					<div class="panel-note">
+						“Prestativo” na prática: clareza, cuidado e solução — sem novela.
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- DIFERENCIAIS -->
+		<section id="diferenciais" class="section">
+			<div class="container">
+				<div class="section-head">
+					<h2>Diferenciais</h2>
+					<p>
+						O que você sente no dia a dia: menos ruído, mais previsibilidade.
+					</p>
+				</div>
+
+				<div class="features">
+					<div class="feature">
+						<div class="icon">✓</div>
+						<div>
+							<h3>Qualidade com método</h3>
+							<p>
+								Processo bem definido, comunicação objetiva e controle por
+								etapas.
+							</p>
+						</div>
+					</div>
+					<div class="feature">
+						<div class="icon">⚡</div>
+						<div>
+							<h3>Agilidade sem atropelo</h3>
+							<p>Rapidez onde importa, com segurança e conformidade.</p>
+						</div>
+					</div>
+					<div class="feature">
+						<div class="icon">🧭</div>
+						<div>
+							<h3>Flexibilidade</h3>
+							<p>Soluções personalizadas para cada tipo de carga e rota.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- UTILIDADES -->
+		<section id="utilidades" class="section alt">
+			<div class="container">
+				<div class="section-head">
+					<h2>Utilidades</h2>
+					<p>
+						Conteúdo e atalhos úteis para importação/exportação e apoio à
+						decisão.
+					</p>
+				</div>
+
+				<div class="grid two">
+					<article class="card">
+						<h3>Links úteis</h3>
+						<p>
+							Aprenda a exportar, conversor de moedas, parceiros e recursos de
+							apoio.
+						</p>
+						<a class="link" href="/utilidades/">Acessar utilidades →</a>
+					</article>
+
+					<article class="card">
+						<h3>Compliance & documentos</h3>
+						<p>
+							Integridade e transparência: canal e documentos institucionais.
+						</p>
+						<div class="links">
+							<a class="link" href="/compliance/">Compliance →</a>
+							<a class="link" href="/documents/">Documentos →</a>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- CONTATO -->
+		<section id="contato" class="section">
+			<div class="container split">
+				<div>
+					<h2>Contato</h2>
+					<p>
+						Fale com a equipe e receba uma proposta alinhada à sua operação.
+					</p>
+
+					<div class="contact">
+						<div class="contact-row">
+							<div class="label">Endereço</div>
+							<div class="value">
+								Av. Senador Feijó, 686 - Cj. 707 • Santos - SP
+							</div>
+						</div>
+						<div class="contact-row">
+							<div class="label">Telefone</div>
+							<div class="value">+55 (13) 2202-8224 • +55 (13) 99204-4309</div>
+						</div>
+					</div>
+
+					<div class="hero-actions">
+						<a class="btn primary" href="/contato/">Enviar mensagem</a>
+						<a class="btn ghost" href="/servicos/">Ver detalhes dos serviços</a>
+					</div>
+				</div>
+
+				<form
+					class="form"
+					onsubmit="event.preventDefault(); alert('Formulário exemplo. Ligue isso no seu backend/email.');"
+				>
+					<div class="form-title">Solicitar retorno</div>
+
+					<label>
+						Nome
+						<input required name="name" placeholder="Seu nome" />
+					</label>
+
+					<label>
+						E-mail
+						<input
+							required
+							type="email"
+							name="email"
+							placeholder="voce@empresa.com"
+						/>
+					</label>
+
+					<label>
+						Mensagem
+						<textarea
+							required
+							name="message"
+							rows="4"
+							placeholder="Conte rapidamente sua necessidade (modal, origem/destino, prazo)…"
+						></textarea>
+					</label>
+
+					<button class="btn primary" type="submit">Enviar</button>
+					<p class="fine">Sem spam. Sem enrolação. Só logística.</p>
+				</form>
+			</div>
+		</section>
+	</main>
+
+	<!-- FOOTER -->
+	<Footer BRAND={BRAND} />
+
+	<script is:inline>
+		(function () {
+			const preloader = document.getElementById("preloader");
+			const barFill = document.getElementById("barFill");
+			const pct = document.getElementById("pct");
+			const bgVideo = document.querySelector(".preloader-bg");
+
+			// desacelera o vídeo (quando possível)
+			if (bgVideo) {
+				const applyRate = () => {
+					try {
+						bgVideo.playbackRate = 0.8;
+					} catch (_) {}
+				};
+				bgVideo.addEventListener("loadedmetadata", applyRate, { once: true });
+				applyRate();
+			}
+
+			let progress = 0;
+
+			// mais “premium”: dá tempo pro vídeo aparecer
+			const MIN_DURATION = 2400;
+			const startTime = Date.now();
+
+			const tick = () => {
+				progress = Math.min(92, progress + Math.random() * 3.5);
+				const p = Math.floor(progress);
+				barFill.style.width = p + "%";
+				pct.textContent = p + "%";
+			};
+
+			const timer = setInterval(tick, 170);
+
+			const finish = () => {
+				const elapsed = Date.now() - startTime;
+				const remaining = Math.max(0, MIN_DURATION - elapsed);
+
+				setTimeout(() => {
+					clearInterval(timer);
+					barFill.style.width = "100%";
+					pct.textContent = "100%";
+					preloader.classList.add("done");
+					setTimeout(() => preloader.remove(), 650);
+				}, remaining);
+			};
+
+			if (document.readyState === "complete") finish();
+			else window.addEventListener("load", finish);
+		})();
+	</script>
+</BaseLayout>

@@ -1,0 +1,419 @@
+---
+import BaseLayout from "../../layouts/Layout.astro";
+import Header from "../../components/header.astro";
+import Footer from "../../components/footer.astro";
+
+const BRAND = {
+	name: "Maximundi",
+	slogan: "Excellence in Freight Transportation",
+	colors: {
+		white: "#FFFFFF",
+		orange: "#EE731B",
+		brown: "#B73D19",
+		blue: "#2E58A5",
+		navy: "#1E284A",
+	},
+};
+
+const services = [
+	{
+		title: "Ocean Freight",
+		desc: "End-to-end coordination for imports and exports, focused on predictability and cost-effectiveness.",
+		tag: "Ports & global routes",
+	},
+	{
+		title: "Air Freight",
+		desc: "Fast and reliable solutions for time-critical shipments, with full process integration.",
+		tag: "Time-critical",
+	},
+	{
+		title: "Road Transport",
+		desc: "Secure and efficient national coverage with planning and operational control.",
+		tag: "Domestic coverage",
+	},
+	{
+		title: "Customs Clearance & Documentation",
+		desc: "Document management and customs support to prevent delays and operational risks.",
+		tag: "Compliance",
+	},
+	{
+		title: "Logistics Management & Integration",
+		desc: "Multimodal orchestration with visibility, control and clear communication.",
+		tag: "Integration",
+	},
+	{
+		title: "Special Cargo",
+		desc: "Dedicated operations for chemical, sensitive or customized cargo requirements.",
+		tag: "Specialized",
+	},
+];
+---
+
+<BaseLayout>
+	<Fragment slot="head">
+		<title>{BRAND.name} • {BRAND.slogan}</title>
+		<meta
+			name="description"
+			content="Multimodal logistics solutions focused on quality, commitment, and safety. Import, export, and end-to-end logistics integration."
+		/>
+	</Fragment>
+
+	<!-- PRELOADER -->
+	<div id="preloader" aria-hidden="true">
+		<!-- IMPORTANT:
+		     Place the file at: /public/videos/preloader.mp4
+		     and reference it like: /videos/preloader.mp4 -->
+		<video
+			class="preloader-bg"
+			src="/videos/preloader.mp4"
+			autoplay
+			muted
+			loop
+			playsinline
+			preload="auto"
+			aria-hidden="true"></video>
+
+		<div class="preloader-card" role="status" aria-live="polite">
+			<div class="mark" aria-hidden="true">
+				<span class="ring"></span>
+
+				<!-- IMPORTANT:
+				     Place the logo at: /public/images/logo1.png
+				     and reference it like: /images/logo1.png -->
+				<img
+					src="/images/logo1.png"
+					alt="Company logo"
+					class="preloader-logo"
+				/>
+
+				<span class="trail"></span>
+			</div>
+
+			<div class="preloader-text">
+				<div class="brand">{BRAND.name}</div>
+				<div class="hint">Preparing your route…</div>
+			</div>
+
+			<div class="bar" aria-hidden="true">
+				<div class="bar-fill" id="barFill"></div>
+			</div>
+			<div class="pct" id="pct">0%</div>
+		</div>
+	</div>
+
+	<!-- HEADER -->
+	<Header BRAND={BRAND} />
+
+	<main id="top">
+		<!-- HERO -->
+		<section class="hero">
+			<div class="container hero-grid">
+				<div class="hero-copy">
+					<p class="eyebrow">Logistics without borders</p>
+					<h1>
+						{BRAND.slogan}
+						<span class="accent">with safety and commitment.</span>
+					</h1>
+					<p class="lead">
+						Infrastructure for every stage of the logistics process: multimodal
+						operations, import, export, and documentation — with a focus on
+						quality and cost-effectiveness.
+					</p>
+
+					<div class="hero-actions">
+						<a class="btn primary" href="#contato">Request a quote</a>
+						<a class="btn ghost" href="#servicos">View services</a>
+					</div>
+
+					<div class="hero-badges" aria-label="Pillars">
+						<span>Quality</span>
+						<span>Speed</span>
+						<span>Trust</span>
+						<span>Responsibility</span>
+					</div>
+				</div>
+
+				<div class="hero-card" role="presentation">
+					<div class="hero-card-top">
+						<div class="chip">Coverage</div>
+						<div class="chip alt">Multimodal</div>
+					</div>
+
+					<div class="hero-metric">
+						<div class="k">Reach</div>
+						<div class="v">Strategic routes in Brazil + global network</div>
+					</div>
+
+					<div class="hero-metric">
+						<div class="k">Operations</div>
+						<div class="v">Import • Export • Integration • Documentation</div>
+					</div>
+
+					<div class="hero-metric">
+						<div class="k">Standard</div>
+						<div class="v">
+							A process built around safety and predictability
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- SERVICES -->
+		<section id="servicos" class="section">
+			<div class="container">
+				<div class="section-head">
+					<h2>Services</h2>
+					<p>
+						Choose the mode and the strategy. Maximundi handles execution with
+						clarity and traceability.
+					</p>
+				</div>
+
+				<div class="grid">
+					{
+						services.map((s) => (
+							<article class="card">
+								<div class="tag">{s.tag}</div>
+								<h3>{s.title}</h3>
+								<p>{s.desc}</p>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- ABOUT -->
+		<section id="sobre" class="section alt">
+			<div class="container split">
+				<div>
+					<h2>About us</h2>
+					<p>
+						Maximundi was created to serve clients seeking differentiated
+						logistics solutions, with empathy and personalization. Headquartered
+						in Santos with a branch in Itajaí, and representatives in several
+						countries.
+					</p>
+					<ul class="bullets">
+						<li>Presence on key trade routes in Brazil</li>
+						<li>End-to-end process integration and visibility</li>
+						<li>Commitment to continuous improvement and safety</li>
+					</ul>
+				</div>
+
+				<div class="panel">
+					<div class="panel-title">Operational base</div>
+					<div class="panel-item">
+						<span class="dot"></span>
+						<div>
+							<div class="panel-k">Santos — SP</div>
+							<div class="panel-v">
+								A strategic hub for import/export operations
+							</div>
+						</div>
+					</div>
+					<div class="panel-item">
+						<span class="dot alt"></span>
+						<div>
+							<div class="panel-k">Itajaí — SC</div>
+							<div class="panel-v">
+								Support and expansion for southern routes
+							</div>
+						</div>
+					</div>
+					<div class="panel-note">
+						“Helpful” in practice: clarity, care, and solutions — no drama.
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- DIFFERENTIALS -->
+		<section id="diferenciais" class="section">
+			<div class="container">
+				<div class="section-head">
+					<h2>What sets us apart</h2>
+					<p>What you feel day to day: less noise, more predictability.</p>
+				</div>
+
+				<div class="features">
+					<div class="feature">
+						<div class="icon">✓</div>
+						<div>
+							<h3>Quality with a method</h3>
+							<p>
+								Well-defined process, clear communication, and step-by-step
+								control.
+							</p>
+						</div>
+					</div>
+					<div class="feature">
+						<div class="icon">⚡</div>
+						<div>
+							<h3>Speed without shortcuts</h3>
+							<p>Fast where it matters, with safety and compliance.</p>
+						</div>
+					</div>
+					<div class="feature">
+						<div class="icon">🧭</div>
+						<div>
+							<h3>Flexibility</h3>
+							<p>Tailored solutions for every type of cargo and route.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- UTILITIES -->
+		<section id="utilidades" class="section alt">
+			<div class="container">
+				<div class="section-head">
+					<h2>Resources</h2>
+					<p>
+						Useful content and shortcuts for import/export and decision support.
+					</p>
+				</div>
+
+				<div class="grid two">
+					<article class="card">
+						<h3>Useful links</h3>
+						<p>
+							Learn how to export, currency converter, partners, and supporting
+							resources.
+						</p>
+						<a class="link" href="/utilidades/">Access resources →</a>
+					</article>
+
+					<article class="card">
+						<h3>Compliance & documents</h3>
+						<p>
+							Integrity and transparency: channels and institutional documents.
+						</p>
+						<div class="links">
+							<a class="link" href="/compliance/">Compliance →</a>
+							<a class="link" href="/documents/">Documents →</a>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- CONTACT -->
+		<section id="contato" class="section">
+			<div class="container split">
+				<div>
+					<h2>Contact</h2>
+					<p>
+						Talk to our team and receive a proposal aligned with your operation.
+					</p>
+
+					<div class="contact">
+						<div class="contact-row">
+							<div class="label">Address</div>
+							<div class="value">
+								Av. Senador Feijó, 686 - Suite 707 • Santos - SP
+							</div>
+						</div>
+						<div class="contact-row">
+							<div class="label">Phone</div>
+							<div class="value">+55 (13) 2202-8224 • +55 (13) 99204-4309</div>
+						</div>
+					</div>
+
+					<div class="hero-actions">
+						<a class="btn primary" href="/contato/">Send a message</a>
+						<a class="btn ghost" href="/servicos/">View service details</a>
+					</div>
+				</div>
+
+				<form
+					class="form"
+					onsubmit="event.preventDefault(); alert('Example form. Connect this to your backend/email.');"
+				>
+					<div class="form-title">Request a callback</div>
+
+					<label>
+						Name
+						<input required name="name" placeholder="Your name" />
+					</label>
+
+					<label>
+						Email
+						<input
+							required
+							type="email"
+							name="email"
+							placeholder="you@company.com"
+						/>
+					</label>
+
+					<label>
+						Message
+						<textarea
+							required
+							name="message"
+							rows="4"
+							placeholder="Briefly describe your need (mode, origin/destination, deadline)…"
+						></textarea>
+					</label>
+
+					<button class="btn primary" type="submit">Send</button>
+					<p class="fine">No spam. No fluff. Just logistics.</p>
+				</form>
+			</div>
+		</section>
+	</main>
+
+	<!-- FOOTER -->
+	<Footer BRAND={BRAND} />
+
+	<script is:inline>
+		(function () {
+			const preloader = document.getElementById("preloader");
+			const barFill = document.getElementById("barFill");
+			const pct = document.getElementById("pct");
+			const bgVideo = document.querySelector(".preloader-bg");
+
+			if (bgVideo) {
+				const applyRate = () => {
+					try {
+						bgVideo.playbackRate = 0.8;
+					} catch (_) {}
+				};
+				bgVideo.addEventListener("loadedmetadata", applyRate, { once: true });
+				applyRate();
+			}
+
+			let progress = 0;
+			const MIN_DURATION = 2400;
+			const startTime = Date.now();
+
+			const tick = () => {
+				progress = Math.min(92, progress + Math.random() * 3.5);
+				const p = Math.floor(progress);
+				barFill.style.width = p + "%";
+				pct.textContent = p + "%";
+			};
+
+			const timer = setInterval(tick, 170);
+
+			const finish = () => {
+				const elapsed = Date.now() - startTime;
+				const remaining = Math.max(0, MIN_DURATION - elapsed);
+
+				setTimeout(() => {
+					clearInterval(timer);
+					barFill.style.width = "100%";
+					pct.textContent = "100%";
+					preloader.classList.add("done");
+					setTimeout(() => preloader.remove(), 650);
+				}, remaining);
+			};
+
+			if (document.readyState === "complete") finish();
+			else window.addEventListener("load", finish);
+		})();
+	</script>
+</BaseLayout>

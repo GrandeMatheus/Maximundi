@@ -1,0 +1,77 @@
+---
+const {
+  lang = "pt-br",
+  t = {
+    nav: {
+      services: "Serviços",
+      about: "Quem somos",
+      diff: "Diferenciais",
+      utils: "Utilidades",
+      join: "Trabalhe Conosco",
+      contact: "Contato",
+    },
+  },
+  BRAND,
+} = Astro.props;
+
+// base prefix por idioma (rotas reais)
+const base =
+  lang === "pt-br"
+    ? "/pt-br"
+    : lang === "en"
+      ? "/en"
+      : lang === "es"
+        ? "/es"
+        : "/pt-br";
+---
+
+<header class="header">
+  <div class="container header-row">
+    <a class="logo" href={base} aria-label="Ir para o início">
+      <!-- ✅ use PUBLIC -->
+      <img src="/images/logo1.png" class="logo-img" alt="Maximundi" />
+      <span class="logo-text">Maximundi</span>
+    </a>
+
+    <nav class="nav">
+      <a href={`${base}/#servicos`}>{t.nav.services}</a>
+      <a href={`${base}/#sobre`}>{t.nav.about}</a>
+      <a href={`${base}/#diferenciais`}>{t.nav.diff}</a>
+      <a href={`${base}/#utilidades`}>{t.nav.utils}</a>
+      <a href={`${base}/joinus`}>{t.nav.join}</a>
+      <a class="cta" href={`${base}/#contato`}>{t.nav.contact}</a>
+    </nav>
+
+    <div class="lang-switch" aria-label="Selecionar idioma">
+      <a href="/pt-br" class={lang === "pt-br" ? "active" : ""}>PT</a>
+      <a href="/en" class={lang === "en" ? "active" : ""}>EN</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    gap: 8px;
+    margin-left: 10px;
+    padding-left: 10px;
+    border-left: 1px solid rgba(30, 40, 74, 0.12);
+  }
+
+  .lang-switch a {
+    font-weight: 800;
+    font-size: 12px;
+    opacity: 0.75;
+  }
+
+  .lang-switch a.active {
+    opacity: 1;
+    color: var(--orange);
+  }
+
+  @media (max-width: 920px) {
+    .lang-switch {
+      display: none;
+    }
+  }
+</style>

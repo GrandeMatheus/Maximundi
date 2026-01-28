@@ -1,0 +1,183 @@
+/* HEADER */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  background: rgba(255, 255, 255, 0.84);
+  border-bottom: 1px solid rgba(30, 40, 74, 0.08);
+  backdrop-filter: blur(10px);
+
+  /* toque premium: leve gradiente no fundo */
+  background-image: radial-gradient(
+    900px 240px at 20% 0%,
+    rgba(46, 88, 165, 0.06),
+    transparent 60%
+  );
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  gap: 16px;
+}
+
+/* LOGO */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+
+  /* aumenta a área clicável sem mudar layout */
+  padding: 6px 8px;
+  margin-left: -8px;
+  border-radius: 14px;
+
+  transition: background 220ms ease, transform 220ms ease;
+}
+
+.logo:hover {
+  background: rgba(46, 88, 165, 0.06);
+}
+
+.logo:active {
+  transform: scale(0.99);
+}
+
+.logo-img {
+  width: 34px;         /* leve up no impacto */
+  height: 34px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(30, 40, 74, 0.14));
+}
+
+/* Se ainda usar badge em alguma página */
+.logo-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: #fff;
+  font-weight: 900;
+  box-shadow: 0 12px 26px rgba(30, 40, 74, 0.14);
+}
+
+.logo-text {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  line-height: 1;
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav a {
+  position: relative;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+  opacity: 0.9;
+  text-decoration: none;
+
+  padding: 8px 8px;
+  border-radius: 12px;
+
+  transition: opacity 200ms ease, transform 200ms ease, background 200ms ease;
+}
+
+/* hover “premium”: leve lift + underline animado */
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), var(--orange));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+  opacity: 0.9;
+}
+
+.nav a:hover {
+  opacity: 1;
+  background: rgba(30, 40, 74, 0.04);
+  transform: translateY(-1px);
+}
+
+.nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* CTA */
+.nav .cta {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  opacity: 1;
+
+  border: 1px solid rgba(183, 61, 25, 0.18);
+  box-shadow: 0 10px 24px rgba(238, 115, 27, 0.22);
+}
+
+.nav .cta::after {
+  display: none; /* CTA não precisa do underline */
+}
+
+.nav .cta:hover {
+  background: var(--orange);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(238, 115, 27, 0.28);
+}
+
+.nav .cta:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Acessibilidade: foco visível */
+.logo:focus-visible,
+.nav a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(46, 88, 165, 0.16);
+}
+
+/* Responsivo */
+@media (max-width: 920px) {
+  .nav {
+    display: none;
+  }
+
+  /* opcional: deixa o header um pouco mais compacto no mobile */
+  .header-row {
+    padding: 12px 0;
+  }
+
+  .logo-text {
+    font-size: 15px;
+  }
+}
+
+/* Motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .nav a,
+  .nav a::after,
+  .nav .cta {
+    transition: none;
+  }
+}
+

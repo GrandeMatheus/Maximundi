@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../../layouts/Layout.astro";
+import Header from "../../components/header.astro";
+import Footer from "../../components/footer.astro";
+---
+
+<BaseLayout>
+  <Fragment slot="head">
+    <title>Trabalhe Conosco • Maximundi</title>
+    <meta
+      name="description"
+      content="Faça parte da Maximundi. Conheça nossas oportunidades e envie seu currículo."
+    />
+  </Fragment>
+
+  <Header />
+
+  <section class="section">
+    <div class="container">
+      <h1>Trabalhe Conosco</h1>
+
+      <p class="lead">
+        A Maximundi está sempre em busca de profissionais comprometidos,
+        colaborativos e apaixonados por logística.
+      </p>
+
+      <div class="card" style="margin-top:24px">
+        <h3>Envie seu currículo</h3>
+        <p>
+          Se você se identifica com nossos valores e quer crescer junto com a
+          gente, envie seu currículo.
+        </p>
+
+        <a
+          class="btn primary"
+          href="mailto:contato@maximundi.com.br?subject=Currículo - Trabalhe Conosco"
+        >
+          Enviar currículo por e-mail
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
